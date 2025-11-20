@@ -1,0 +1,585 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Website Penyedia Resep Makanan Nikmat</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+  <link rel="icon" href="logo-sheets.png">
+  <link rel="apple-touch-icon" href="https://res.cloudinary.com/dbfn5lnvx/image/upload/v1737345678/resep-nikmat-favicon.png">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+      font-family: 'Poppins', sans-serif;
+      background: linear-gradient(135deg, #fff5f5, #fff0f0);
+      color: #2d1b1b;
+      line-height: 1.6;
+    }
+    .hero {
+      background: linear-gradient(rgba(193,18,28,0.85), rgba(193,18,28,0.75)), url('https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?ixlib=rb-4.0.3&auto=format&fit=crop&q=80') center/cover no-repeat;
+      color: white;
+      text-align: center;
+      padding: 180px 20px 100px;
+      position: relative;
+    }
+    .hero::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0; right: 0; bottom: 0;
+      background: rgba(0,0,0,0,0.2);
+    }
+    .hero-content {
+      position: relative;
+      z-index: 2;
+      max-width: 900px;
+      margin: 0 auto;
+    }
+    .hero h1 {
+      font-size: 3.8rem;
+      font-weight: 700;
+      margin-bottom: 15px;
+      text-shadow: 0 4px 15px rgba(0,0,0,0.4);
+    }
+    .mood-title {
+      font-size: 1.8rem;
+      margin: 40px 0 20px;
+    }
+    #mood-selector {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin: 30px auto;
+      padding: 0 10px;
+      max-width: 800px;
+    }
+    .mood-btn {
+      background: rgba(255,255,255,0.25);
+      backdrop-filter: blur(10px);
+      border: 2px solid white;
+      color: white;
+      padding: 14px 24px;
+      border-radius: 50px;
+      font-size: 1.05rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      box-shadow: 0 6px 20px rgba(0,0,0,0.2);
+      white-space: nowrap;
+    }
+    .mood-btn:hover, .mood-btn.active {
+      background: white;
+      color: #c1121c;
+      transform: translateY(-5px);
+      box-shadow: 0 12px 30px rgba(0,0,0,0.3);
+    }
+    #search {
+      width: 90%;
+      max-width: 600px;
+      padding: 16px 20px 16px 50px;
+      font-size: 1.2rem;
+      border: none;
+      border-radius: 50px;
+      box-shadow: 0 8px 25px rgba(0,0,0,0.2);
+      outline: none;
+      background: white url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="%23c1121c" stroke-width="2"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>') no-repeat 18px center;
+    }
+    .main-content { max-width: 1400px; margin: 0 auto; padding: 40px 20px; }
+    .section-title { text-align: center; font-size: 2.2rem; margin-bottom: 30px; color: #c1121c; }
+    .recipe-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
+      gap: 30px;
+    }
+    .recipe-card {
+      background: white;
+      border-radius: 20px;
+      overflow: hidden;
+      box-shadow: 0 10px 30px rgba(193,18,28,0.15);
+      transition: all 0.4s ease;
+    }
+    .recipe-card:hover { transform: translateY(-15px); box-shadow: 0 20px 40px rgba(193,18,28,0.25); }
+    .recipe-card img {
+      width: 100%;
+      height: 240px;
+      object-fit: cover;
+      transition: transform 0.4s ease;
+    }
+    .recipe-card:hover img { transform: scale(1.08); }
+    .card-body { padding: 22px; }
+    .card-body h3 { font-size: 1.6rem; color: #c1121c; margin-bottom: 10px; }
+    .tags { display: flex; flex-wrap: wrap; gap: 8px; margin: 12px 0; }
+    .tag {
+      background: #c1121c;
+      color: white;
+      padding: 5px 12px;
+      border-radius: 20px;
+      font-size: 0.85rem;
+      font-weight: 500;
+    }
+    .source-tag {
+      font-size: 0.8rem;
+      color: #888;
+      margin-top: 8px;
+    }
+    .btn {
+      background: linear-gradient(45deg, #c1121c, #e63535);
+      color: white;
+      border: none;
+      padding: 12px 28px;
+      border-radius: 50px;
+      cursor: pointer;
+      font-weight: 600;
+      transition: all 0.3s;
+      box-shadow: 0 6px 15px rgba(193,18,28,0.3);
+    }
+    .btn:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 10px 25px rgba(193,18,28,0.4);
+    }
+    #loading {
+      text-align: center;
+      padding: 60px 20px;
+      font-size: 1.4rem;
+      color: #c1121c;
+      display: none;
+    }
+
+    /* Modal */
+    #modal {
+      display: none;
+      position: fixed;
+      top: 0; left: 0;
+      width: 100%; height: 100%;
+      background: rgba(0,0,0,0.75);
+      justify-content: center;
+      align-items: center;
+      z-index: 1000;
+      padding: 20px;
+    }
+    #modal-content {
+      background: white;
+      max-width: 700px;
+      width: 95%;
+      max-height: 92vh;
+      overflow-y: auto;
+      border-radius: 20px;
+      position: relative;
+      box-shadow: 0 20px 60px rgba(0,0,0,0.4);
+    }
+    #modal-content img {
+      width: 100%;
+      height: 300px;
+      object-fit: cover;
+      border-radius: 20px 20px 0 0;
+    }
+    .modal-body { padding: 30px 25px; }
+    #close-modal {
+      position: absolute;
+      top: 12px;
+      right: 15px;
+      background: #c1121c;
+      color: white;
+      border: none;
+      width: 50px;
+      height: 50px;
+      border-radius: 50%;
+      font-size: 2.2rem;
+      cursor: pointer;
+      z-index: 10;
+    }
+
+    @media (max-width: 768px) {
+      .hero { padding: 150px 15px 70px; }
+      .hero h1 { font-size: 2.8rem; }
+      .mood-title { font-size: 1.5rem; }
+      .mood-btn { padding: 11px 18px; font-size: 0.95rem; }
+      #search { padding: 14px 15px 14px 48px; font-size: 1.1rem; }
+      .recipe-grid { grid-template-columns: 1fr; gap: 24px; }
+      .recipe-card img { height: 220px; }
+    }
+
+        /* Fixed Header + Logo */
+    .site-header {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      background: rgba(193, 18, 28, 0.85);
+      backdrop-filter: blur(10px);
+      padding: 20px 20px;
+      box-shadow: 0 4px 30px rgba(0,0,0,0.3);
+      z-index: 1000;
+    }
+
+    .header-container {
+      max-width: 1400px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: flex-start;
+    }
+
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 15px;
+      color: white;
+      font-size: 2.4rem;
+      font-weight: 700;
+      text-shadow: 0 2px 10px rgba(0,0,0,0.4);
+    }
+
+    .logo i {
+      font-size: 3.5rem;
+    }
+
+    @media (max-width: 768px) {
+      .site-header {
+        padding: 15px 15px;
+      }
+      .logo {
+        font-size: 1.8rem;
+      }
+      .logo i {
+        font-size: 2.8rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-container">
+      <div class="logo">
+        <i class="fas fa-pepper-hot"></i>
+        Resep Nikmat
+      </div>
+    </div>
+  </header>
+  <section class="hero">
+    <div class="hero-content">
+      <h1>Macam-Macam Resep Makanan Nikmat</h1>
+      <p class="mood-title">Mood makan apa hari ini?</p>
+      <div id="mood-selector">
+        <button class="mood-btn active" data-mood="semua"><i class="fas fa-utensils"></i> Semua Resep</button>
+        <button class="mood-btn" data-mood="pedas">🔥 Pedas</button>
+        <button class="mood-btn" data-mood="manis">😋 Manis</button>
+        <button class="mood-btn" data-mood="segar">🥗 Segar</button>
+        <button class="mood-btn" data-mood="hangat">🍲 Hangat</button>
+        <button class="mood-btn" data-mood="berat">🥘 Mengenyangkan</button>
+      </div>
+      <input type="text" id="search" placeholder="🔥 Cari resep... (gulai, klepon, rawon, dll)">
+    </div>
+  </section>
+
+  <div class="main-content">
+    <h2 class="section-title" id="section-title">Rekomendasi Resep</h2>
+    <div id="loading">Mencari resep dengan AI online... ⏳</div>
+    <div id="recipe-container" class="recipe-grid"></div>
+  </div>
+
+  <div id="modal">
+    <div id="modal-content">
+      <button id="close-modal">×</button>
+      <img id="modal-image" src="" alt="">
+      <div class="modal-body">
+        <h2 id="modal-title"></h2>
+        <div class="tags" id="modal-tags"></div>
+        <h3>🍴 Bahan-bahan:</h3>
+        <ul id="modal-ingredients"></ul>
+        <h3>👨‍🍳 Cara Membuat:</h3>
+        <ol id="modal-instructions"></ol>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const recipes = [
+      {
+        name: "Nasi Goreng",
+        description: "Nasi goreng spesial dengan rasa khas Indonesia yang pedas-manis.",
+        moods: ["pedas", "hangat", "berat"],
+        ingredients: ["400g nasi putih (lebih enak pakai nasi sisa)", "2 butir telur", "150g ayam/udang", "4 siung bawang putih", "3 siung bawang merah", "5 cabe rawit (sesuai selera)", "3 sdm kecap manis", "1 sdm kecap asin", "Garam, merica, penyedap"],
+        instructions: ["Tumis bawang putih, bawang merah & cabe sampai harum.", "Masukkan ayam/udang, masak hingga matang.", "Geser ke tepi, orak-arik telur.", "Masukkan nasi, aduk rata.", "Beri kecap manis, kecap asin, garam, merica. Aduk hingga tercampur sempurna.", "Sajikan dengan telur mata sapi, irisan timun, tomat, dan kerupuk."]
+      },
+      {
+        name: "Rendang",
+        description: "Rendang daging sapi Padang yang empuk, kaya rempah, dan tahan berhari-hari.",
+        moods: ["pedas", "hangat", "berat"],
+        ingredients: ["1 kg daging sapi", "2 liter santan kental", "15 bawang merah", "8 bawang putih", "150g cabe merah keriting", "5 cm jahe", "5 cm lengkuas", "3 batang serai", "Daun jeruk, daun kunyit", "Ketumbar, jinten, pala sedikit", "Garam & gula merah"],
+        instructions: ["Haluskan semua bumbu kecuali serai & lengkuas.", "Tumis bumbu + serai geprek + daun hingga harum.", "Masukkan daging, aduk hingga berubah warna.", "Tuang santan, masak dengan api kecil sambil sering diaduk (3–4 jam) hingga santan menyusut & daging empuk.", "Teruskan memasak hingga bumbu kering, hitam mengkilat, dan berminyak."]
+      },
+      {
+        name: "Sate Ayam",
+        description: "Sate ayam madura dengan bumbu kacang yang gurih & legit.",
+        moods: ["pedas", "hangat"],
+        ingredients: ["600g ayam paha fillet", "Kecap manis", "Bawang putih", "Ketumbar", "Jeruk nipis", "250g kacang tanah goreng", "Cabe rawit", "Bawang putih", "Gula merah", "Air asam jawa"],
+        instructions: ["Potong ayam dadu, marinasi dengan kecap + bawang putih halus + ketumbar + jeruk nipis minimal 1 jam.", "Tusuk dengan tusuk sate.", "Bakar sambil dioles marinasi.", "Haluskan kacang tanah goreng + bawang putih goreng + cabe + gula merah + air asam, masak hingga mengental.", "Sajikan sate dengan saus kacang, kecap, dan bawang goreng."]
+      },
+      {
+        name: "Gado-Gado",
+        description: "Salad sayur khas Betawi dengan saus kacang yang creamy.",
+        moods: ["segar", "manis"],
+        ingredients: ["Kentang rebus", "Kacang panjang", "Kol", "Tauge", "Timun", "Bayam rebus", "Tahu & tempe goreng", "Telur rebus", "Lontong (opsional)", "Saus kacang (kacang tanah, cabe, gula merah, asam jawa)"],
+        instructions: ["Rebus/kukus sayuran secara terpisah agar tetap renyah.", "Goreng tahu & tempe.", "Buat saus kacang: goreng kacang + bawang + cabe, haluskan, tambah air, gula merah, asam, garam, masak hingga kental.", "Susun semua bahan di piring, siram saus kacang panas.", "Taburi bawang goreng & kerupuk."]
+      },
+      {
+        name: "Soto Ayam",
+        description: "Sup ayam bening yang hangat dengan bumbu rempah yang kaya.",
+        moods: ["hangat", "segar"],
+        ingredients: ["1 ekor ayam kampung", "Bawang merah & putih", "Kunyit", "Jahe", "Serai", "Daun jeruk", "Daun salam", "Soun", "Tauge", "Kol iris", "Telur rebus", "Bawang goreng", "Jeruk nipis"],
+        instructions: ["Rebus ayam dengan air sampai mendidih, buang busa.", "Tumis bumbu halus (bawang, kunyit, jahe) + serai + daun jeruk + daun salam, masukkan ke panci.", "Masak hingga ayam empuk, tambah garam & sedikit gula.", "Angkat ayam, goreng sebentar lalu suir.", "Sajikan kuah dengan soun, tauge, kol, ayam suir, telur, seledri, bawang goreng, dan perasan jeruk nipis."]
+      },
+      {
+        name: "Ayam Geprek",
+        description: "Ayam goreng tepung yang digeprek dengan sambal pedas mantap.",
+        moods: ["pedas", "berat"],
+        ingredients: ["500g ayam", "Tepung bumbu", "Cabe rawit", "Bawang putih", "Garam", "Jeruk nipis"],
+        instructions: ["Marinasi ayam dengan garam dan jeruk nipis.", "Balur tepung dan goreng hingga crispy.", "Geprek ayam, siram sambal cabe ulek.", "Sajikan dengan nasi hangat."]
+      },
+      {
+        name: "Seblak",
+        description: "Kerupuk basah dengan kuah pedas kencur yang nikmat.",
+        moods: ["pedas", "hangat"],
+        ingredients: ["Kerupuk mentah", "Telur", "Sosis/bakso", "Kencur", "Cabe", "Bawang putih"],
+        instructions: ["Rebus kerupuk hingga lunak.", "Tumis bumbu halus (kencur, cabe, bawang).", "Tambah air, masukkan kerupuk dan topping.", "Masak hingga matang."]
+      },
+      {
+        name: "Klepon",
+        description: "Bola-bola ketan isi gula merah dengan taburan kelapa.",
+        moods: ["manis", "segar"],
+        ingredients: ["200g tepung ketan", "Gula merah", "Kelapa parut", "Daun pandan"],
+        instructions: ["Campur tepung dengan air pandan hingga kalis.", "Isi adonan dengan gula merah, bentuk bola.", "Rebus hingga mengapung.", "Gulingkan di kelapa parut."]
+      },
+      {
+        name: "Dadar Gulung",
+        description: "Kulit dadar hijau isi kelapa gula merah yang legit.",
+        moods: ["manis"],
+        ingredients: ["Tepung terigu", "Santan", "Daun suji", "Kelapa parut", "Gula merah"],
+        instructions: ["Buat adonan dadar dengan tepung, santan, daun suji.", "Masak isi: kelapa + gula merah.", "Goreng dadar tipis, isi dan gulung."]
+      },
+      {
+        name: "Rujak Cingur",
+        description: "Rujak segar dengan cingur sapi dan petis udang.",
+        moods: ["segar", "pedas"],
+        ingredients: ["Cingur sapi", "Buah-buahan (mangga, nanas, timun)", "Petis udang", "Cabe", "Kacang tanah"],
+        instructions: ["Rebus cingur hingga empuk.", "Potong buah dan cingur.", "Buat bumbu: ulek petis, cabe, kacang.", "Campur semua dan sajikan."]
+      },
+      {
+        name: "Rawon",
+        description: "Sup daging hitam khas Jawa Timur dengan kluwek.",
+        moods: ["hangat", "berat"],
+        ingredients: ["500g daging sapi", "Kluwek", "Bawang merah/putih", "Serai", "Daun jeruk"],
+        instructions: ["Rebus daging hingga empuk.", "Tumis bumbu halus termasuk kluwek.", "Masukkan ke kuah, masak hingga meresap.", "Sajikan dengan tauge dan sambal."]
+      },
+      {
+        name: "Bakso",
+        description: "Bakso sapi kuah hangat dengan mie dan sayur.",
+        moods: ["hangat", "berat"],
+        ingredients: ["Daging sapi giling", "Tepung sagu", "Bawang putih", "Kaldu sapi", "Mie, soun, sawi"],
+        instructions: ["Campur daging dengan tepung dan bumbu, bentuk bola.", "Rebus hingga mengapung.", "Buat kuah kaldu, tambah bakso dan topping."]
+      }
+    ];
+
+    // GAMBAR PREMIUM AUTENTIK (high-res, no watermark)
+    const recipeImages = {
+      "Nasi Goreng": "assets/nasgor.jpg",
+      "Rendang": "assets/rendang.jpg",
+      "Sate Ayam": "assets/sateayam.jpg",
+      "Gado-Gado": "assets/gadogado.jpg",
+      "Soto Ayam": "assets/soto.jpg",
+      "Ayam Geprek": "assets/ayamgeprek.jpg",
+      "Seblak": "assets/seblak.jpg",
+      "Klepon": "assets/klepon.jpg",
+      "Dadar Gulung": "assets/dadargulung.jpg",
+      "Rujak Cingur": "assets/rujak.jpg",
+      "Rawon": "assets/rawon.jpg",
+      "Bakso": "assets/bakso.jpg"
+    };
+
+    const container = document.getElementById('recipe-container');
+    const modal = document.getElementById('modal');
+    const closeModal = document.getElementById('close-modal');
+    const searchInput = document.getElementById('search');
+    const loading = document.getElementById('loading');
+    const sectionTitle = document.getElementById('section-title');
+
+    let onlineRecipes = [];
+    let currentMood = "semua";
+
+    const moodToEnglish = {
+      pedas: 'spicy',
+      manis: 'sweet',
+      segar: 'fresh',
+      hangat: 'soup warm',
+      berat: 'hearty rich'
+    };
+
+    const moodButtons = document.querySelectorAll('.mood-btn');
+    moodButtons.forEach(btn => {
+      btn.addEventListener('click', () => {
+        moodButtons.forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        currentMood = btn.dataset.mood;
+        sectionTitle.textContent = currentMood === 'semua' ? 'Rekomendasi Resep' : `Resep ${btn.textContent.trim()}`;
+        if (currentMood === "semua") renderAll();
+        else renderByMood(currentMood);
+        searchInput.value = '';
+      });
+    });
+
+    function createCard(name, desc, imgUrl, recipeObj, source, moods = []) {
+      const tagHTML = moods.map(t => `<span class="tag">${t.charAt(0).toUpperCase() + t.slice(1)}</span>`).join('');
+      const card = document.createElement('div');
+      card.className = 'recipe-card';
+      card.innerHTML = `
+        <img src="${imgUrl}" alt="${name}" loading="lazy">
+        <div class="card-body">
+          <h3>${name}</h3>
+          <div class="tags">${tagHTML}</div>
+          <p>${desc}</p>
+          ${source === 'online' ? '<p class="source-tag">Sumber: TheMealDB (Online AI Search)</p>' : ''}
+          <button class="btn">Lihat Resep</button>
+        </div>
+      `;
+      card.querySelector('.btn').addEventListener('click', () => showRecipe(recipeObj, source, moods));
+      container.appendChild(card);
+    }
+
+    function renderAll() {
+      container.innerHTML = '';
+      recipes.forEach(recipe => {
+        const imgUrl = recipeImages[recipe.name] || `https://source.unsplash.com/random/600x400/?${encodeURIComponent(recipe.name)}-indonesian-food`;
+        createCard(recipe.name, recipe.description, imgUrl, recipe, 'local', recipe.moods);
+      });
+    }
+
+    function renderRecipes(filter = "") {
+      container.innerHTML = '';
+      onlineRecipes = [];
+      const lowerFilter = filter.toLowerCase();
+      let hasResult = false;
+
+      recipes.forEach(recipe => {
+        if (recipe.name.toLowerCase().includes(lowerFilter)) {
+          const imgUrl = recipeImages[recipe.name] || `https://source.unsplash.com/random/600x400/?${encodeURIComponent(recipe.name)}-indonesian-food`;
+          createCard(recipe.name, recipe.description, imgUrl, recipe, 'local', recipe.moods);
+          hasResult = true;
+        }
+      });
+
+      if (!hasResult && filter.trim() !== '') {
+        loading.style.display = 'block';
+        fetch(`https://www.themealdb.com/api/json/v1/1/search.php?s=${encodeURIComponent(filter)}`)
+          .then(res => res.json())
+          .then(data => {
+            if (data.meals) {
+              onlineRecipes = data.meals;
+              data.meals.forEach(meal => {
+                const desc = meal.strInstructions ? meal.strInstructions.substring(0, 120) + '...' : 'Klik untuk lihat resep!';
+                createCard(meal.strMeal, desc, meal.strMealThumb, meal, 'online', []);
+              });
+            } else {
+              container.innerHTML = '<p style="text-align:center;color:#888;padding:50px;">Tidak ditemukan. Coba kata kunci lain!</p>';
+            }
+            loading.style.display = 'none';
+          })
+          .catch(() => {
+            container.innerHTML = '<p style="text-align:center;color:#c1121c;padding:50px;">Gagal load online.</p>';
+            loading.style.display = 'none';
+          });
+      }
+    }
+
+    function renderByMood(mood) {
+      container.innerHTML = '';
+      onlineRecipes = [];
+
+      const localMatches = recipes.filter(r => r.moods.includes(mood));
+      localMatches.forEach(recipe => {
+        const imgUrl = recipeImages[recipe.name] || `https://source.unsplash.com/random/600x400/?${encodeURIComponent(recipe.name)}-indonesian`;
+        createCard(recipe.name, recipe.description, imgUrl, recipe, 'local', recipe.moods);
+      });
+
+      if (localMatches.length === 0) {
+        loading.style.display = 'block';
+        const english = moodToEnglish[mood] || mood;
+        fetch(`https://www.themealdb.com/api/json/v1/1/search.php?s=${english} Indonesian food`)
+          .then(res => res.json())
+          .then(data => {
+            if (data.meals) {
+              onlineRecipes = data.meals;
+              data.meals.forEach(meal => {
+                createCard(meal.strMeal, meal.strInstructions.substring(0, 120) + '...', meal.strMealThumb, meal, 'online', [mood]);
+              });
+            }
+            loading.style.display = 'none';
+          });
+      }
+    }
+
+    async function showRecipe(recipeObj, source, moods) {
+      document.getElementById('modal-tags').innerHTML = moods.map(t => `<span class="tag">${t.charAt(0).toUpperCase() + t.slice(1)}</span>`).join('');
+
+      let title, ingredients, instructions, imgUrl;
+
+      if (source === 'local') {
+        title = recipeObj.name;
+        ingredients = recipeObj.ingredients;
+        instructions = recipeObj.instructions;
+        imgUrl = recipeImages[recipeObj.name] || `https://source.unsplash.com/random/800x500/?${encodeURIComponent(recipeObj.name)}-indonesian-food`;
+      } else {
+        let meal = recipeObj;
+        if (!meal.strInstructions) {
+          const res = await fetch(`https://www.themealdb.com/api/json/v1/1/lookup.php?i=${meal.idMeal}`);
+          const data = await res.json();
+          meal = data.meals[0];
+        }
+        title = meal.strMeal;
+        ingredients = [];
+        for (let i = 1; i <= 20; i++) {
+          if (meal[`strIngredient${i}`]) {
+            ingredients.push((meal[`strMeasure${i}`] || '').trim() + ' ' + meal[`strIngredient${i}`].trim());
+          }
+        }
+        instructions = meal.strInstructions.replace(/\r\n/g, '\n').split('\n').map(s => s.trim()).filter(s => s);
+        imgUrl = meal.strMealThumb;
+      }
+
+      document.getElementById('modal-image').src = imgUrl;
+      document.getElementById('modal-title').textContent = title;
+      const ingList = document.getElementById('modal-ingredients');
+      const insList = document.getElementById('modal-instructions');
+      ingList.innerHTML = '';
+      insList.innerHTML = '';
+      ingredients.forEach(item => {
+        const li = document.createElement('li');
+        li.textContent = item;
+        ingList.appendChild(li);
+      });
+      instructions.forEach(step => {
+        const li = document.createElement('li');
+        li.textContent = step;
+        insList.appendChild(li);
+      });
+
+      modal.style.display = 'flex';
+    }
+
+    closeModal.onclick = () => modal.style.display = 'none';
+    modal.onclick = e => { if (e.target === modal) modal.style.display = 'none'; };
+
+    searchInput.addEventListener('input', e => {
+      moodButtons.forEach(b => b.classList.remove('active'));
+      document.querySelector('[data-mood="semua"]').classList.add('active');
+      currentMood = 'semua';
+      sectionTitle.textContent = e.target.value ? 'Hasil Pencarian' : 'Rekomendasi Resep';
+      renderRecipes(e.target.value.trim());
+    });
+
+    // Start
+    renderAll();
+  </script>
+</body>
+</html>
